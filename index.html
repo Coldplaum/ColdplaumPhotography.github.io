@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg: #0b0b0d;
+      --bg-soft: #141418;
+      --card: #1a1b20;
+      --text: #f5f5f5;
+      --muted: #b8b8c2;
+      --line: rgba(255,255,255,0.08);
+      --accent: #ffffff;
+      --max-width: 1150px;
+    }
+
+    body {
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(180deg, #090909 0%, #121318 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+      background: rgba(10,10,12,0.75);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 15px;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+      background: #fff;
+      color: #111;
+      border-color: #fff;
+    }
+
+    .hero {
+      padding: 90px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #e5e5e5;
+      background: rgba(255,255,255,0.03);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 72px);
+      line-height: 1.06;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(18px, 2.4vw, 24px);
+      color: #ececec;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      border: 1px solid var(--line);
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px;
+    }
+
+    .hero-card h2 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-card li {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      color: #e8e8e8;
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-title {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .card-image {
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.03),
+          rgba(255,255,255,0.03) 10px,
+          rgba(255,255,255,0.01) 10px,
+          rgba(255,255,255,0.01) 20px
+        );
+      color: #d6d6d6;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .list li {
+      padding-left: 18px;
+      position: relative;
+      color: var(--muted);
+    }
+
+    .list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      left: 0;
+      top: 11px;
+    }
+
+    .footer {
+      padding: 38px 0 52px;
+      color: #9a9aa5;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" data-zh="摄影作品集" data-en="Photography Portfolio">摄影作品集</div>
+
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#about" data-zh="关于" data-en="About">关于</a>
+          <a href="#gallery" data-zh="作品" data-en="Gallery">作品</a>
+          <a href="#collections" data-zh="系列" data-en="Collections">系列</a>
+          <a href="#contact" data-zh="联系" data-en="Contact">联系</a>
+        </div>
+
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="zh" onclick="setLanguage('zh')">中文</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag"
+          data-zh="城市 · 自然 · 光影 · 观察"
+          data-en="City · Nature · Light · Observation">
+          城市 · 自然 · 光影 · 观察
+        </div>
+
+        <h1 data-zh="摄影作品集" data-en="Photography Portfolio">摄影作品集</h1>
+
+        <div class="hero-subtitle"
+          data-zh="用影像记录空间、情绪与瞬间"
+          data-en="Capturing Space, Mood, and Moments Through Images">
+          用影像记录空间、情绪与瞬间
+        </div>
+
+        <p class="hero-desc"
+          data-zh="这里展示我的个人摄影作品与视觉记录，内容包括城市街头、自然风景、光影结构以及日常观察。这个页面目前是初始化版本，后续会继续补充真实照片与项目系列。"
+          data-en="This site presents my personal photography work and visual observations, including city streets, natural landscapes, light and structure, and everyday scenes. This is currently an initial version, and real photos and project series will be added later.">
+          这里展示我的个人摄影作品与视觉记录，内容包括城市街头、自然风景、光影结构以及日常观察。这个页面目前是初始化版本，后续会继续补充真实照片与项目系列。
+        </p>
+
+        <div class="hero-actions">
+          <a href="#gallery" class="btn btn-primary"
+            data-zh="查看作品"
+            data-en="View Gallery">查看作品</a>
+          <a href="https://coldplaum.github.io/" class="btn btn-secondary"
+            data-zh="返回主站"
+            data-en="Back to Main Site">返回主站</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2 data-zh="当前页面状态" data-en="Current Site Status">当前页面状态</h2>
+        <p
+          data-zh="你可以先用这个版本把摄影站上线，后面再逐步替换成真实图片、分类和系列说明。"
+          data-en="You can publish this version first, then gradually replace it with real images, categories, and collection descriptions later.">
+          你可以先用这个版本把摄影站上线，后面再逐步替换成真实图片、分类和系列说明。
+        </p>
+        <ul>
+          <li data-zh="已具备中英文切换" data-en="Includes bilingual language switching">已具备中英文切换</li>
+          <li data-zh="已预留作品展示区域" data-en="Includes reserved gallery display areas">已预留作品展示区域</li>
+          <li data-zh="已连接主站入口" data-en="Connected back to the main site">已连接主站入口</li>
+          <li data-zh="后续只需替换图片和文字" data-en="Later you only need to replace images and text">后续只需替换图片和文字</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title" data-zh="关于这个作品集" data-en="About This Portfolio">关于这个作品集</h2>
+        <p class="section-desc"
+          data-zh="摄影对我来说，不只是记录画面，更是一种观察空间、光线、结构和情绪的方式。我希望通过镜头，把那些容易被忽略的细节、瞬间和氛围保存下来。"
+          data-en="For me, photography is not just about recording images, but also a way of observing space, light, structure, and mood. Through the lens, I hope to preserve details, moments, and atmospheres that are often overlooked.">
+          摄影对我来说，不只是记录画面，更是一种观察空间、光线、结构和情绪的方式。我希望通过镜头，把那些容易被忽略的细节、瞬间和氛围保存下来。
+        </p>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <h2 class="section-title" data-zh="精选作品" data-en="Featured Works">精选作品</h2>
+        <p class="section-desc"
+          data-zh="这里先放占位模块。你后面把每个卡片里的占位区域替换成真实照片就行。"
+          data-en="These are placeholder modules for now. Later, simply replace each placeholder area with your real photos.">
+          这里先放占位模块。你后面把每个卡片里的占位区域替换成真实照片就行。
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-image" data-zh="在这里放照片 01" data-en="Place Photo 01 Here">在这里放照片 01</div>
+            <div class="card-content">
+              <h3 data-zh="城市街头" data-en="City Streets">城市街头</h3>
+              <p
+                data-zh="记录城市空间中的人物、建筑、节奏与偶然瞬间。"
+                data-en="Documenting people, architecture, rhythm, and unexpected moments in urban spaces.">
+                记录城市空间中的人物、建筑、节奏与偶然瞬间。
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-image" data-zh="在这里放照片 02" data-en="Place Photo 02 Here">在这里放照片 02</div>
+            <div class="card-content">
+              <h3 data-zh="自然风景" data-en="Natural Landscape">自然风景</h3>
+              <p
+                data-zh="通过画面记录自然中的尺度、层次、气氛和时间感。"
+                data-en="Capturing scale, layers, atmosphere, and the sense of time in nature.">
+                通过画面记录自然中的尺度、层次、气氛和时间感。
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-image" data-zh="在这里放照片 03" data-en="Place Photo 03 Here">在这里放照片 03</div>
+            <div class="card-content">
+              <h3 data-zh="光影结构" data-en="Light and Structure">光影结构</h3>
+              <p
+                data-zh="关注光线、线条、形状和结构之间形成的视觉关系。"
+                data-en="Focusing on the visual relationship created by light, lines, shapes, and structures.">
+                关注光线、线条、形状和结构之间形成的视觉关系。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collections">
+      <div class="container">
+        <h2 class="section-title" data-zh="作品系列" data-en="Collections">作品系列</h2>
+        <p class="section-desc"
+          data-zh="你后面可以把自己的摄影项目按主题拆成系列。"
+          data-en="Later, you can organize your photography projects into themed collections.">
+          你后面可以把自己的摄影项目按主题拆成系列。
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-content">
+              <h3 data-zh="系列一：城市观察" data-en="Collection I: Urban Observation">系列一：城市观察</h3>
+              <ul class="list">
+                <li data-zh="街头人物与空间关系" data-en="Street figures and spatial relationships">街头人物与空间关系</li>
+                <li data-zh="建筑、路口与秩序感" data-en="Architecture, crossroads, and urban order">建筑、路口与秩序感</li>
+                <li data-zh="城市中的偶然瞬间" data-en="Unexpected moments in the city">城市中的偶然瞬间</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-content">
+              <h3 data-zh="系列二：自然与静观" data-en="Collection II: Nature and Still Observation">系列二：自然与静观</h3>
+              <ul class="list">
+                <li data-zh="风景中的层次和节奏" data-en="Layers and rhythm in landscapes">风景中的层次和节奏</li>
+                <li data-zh="自然光线与氛围变化" data-en="Natural light and atmospheric changes">自然光线与氛围变化</li>
+                <li data-zh="安静场景的情绪表达" data-en="Emotional expression in quiet scenes">安静场景的情绪表达</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title" data-zh="联系与更多" data-en="Contact & More">联系与更多</h2>
+        <p class="section-desc"
+          data-zh="后面你可以继续补充邮箱、Instagram 或其他摄影平台链接。"
+          data-en="Later, you can add your email, Instagram, or links to other photography platforms.">
+          后面你可以继续补充邮箱、Instagram 或其他摄影平台链接。
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-content">
+              <h3 data-zh="主站入口" data-en="Main Site">主站入口</h3>
+              <p
+                data-zh="返回我的个人主页，查看我的学术与个人介绍。"
+                data-en="Return to my main personal website to view my academic profile and personal introduction.">
+                返回我的个人主页，查看我的学术与个人介绍。
+              </p>
+              <div class="hero-actions" style="margin-top: 18px;">
+                <a href="https://coldplaum.github.io/" class="btn btn-primary"
+                  data-zh="返回主站"
+                  data-en="Back to Main Site">返回主站</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-content">
+              <h3 data-zh="后续可添加" data-en="Can Be Added Later">后续可添加</h3>
+              <ul class="list">
+                <li data-zh="邮箱联系方式" data-en="Email contact">邮箱联系方式</li>
+                <li data-zh="Instagram 摄影账号" data-en="Instagram photography account">Instagram 摄影账号</li>
+                <li data-zh="更多作品系列页面" data-en="More collection pages">更多作品系列页面</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer">
+    <div class="container">
+      <span data-zh="© 2026 Photography Portfolio"
+            data-en="© 2026 Photography Portfolio">
+        © 2026 Photography Portfolio
+      </span>
+    </div>
+  </div>
+
+  <script>
+    function setLanguage(lang) {
+      const elements = document.querySelectorAll("[data-zh][data-en]");
+      elements.forEach(el => {
+        el.textContent = el.getAttribute("data-" + lang);
+      });
+
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+
+      const buttons = document.querySelectorAll(".lang-btn");
+      buttons.forEach(btn => btn.classList.remove("active"));
+      const activeBtn = document.querySelector('.lang-btn[data-lang="' + lang + '"]');
+      if (activeBtn) activeBtn.classList.add("active");
+
+      localStorage.setItem("language", lang);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedLang = localStorage.getItem("language") || "zh";
+      setLanguage(savedLang);
+    });
+  </script>
+</body>
+</html>
